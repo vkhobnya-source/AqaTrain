@@ -1,0 +1,34 @@
+{
+  "name": "aqa-train-playwright",
+  "version": "1.0.0",
+  "description": "UI autotests for automationexercise.com (Playwright + TypeScript + Allure)",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:register": "playwright test tests/register-user.spec.ts",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "allure",
+    "automationexercise"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
+    "typescript": "^7.1.2"
+  }
+}
