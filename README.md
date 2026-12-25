@@ -1,8 +1,29 @@
 # AqaTrain / Playwright
 
+[![CI](https://github.com/vkhobnya-source/AqaTrain/actions/workflows/ci.yml/badge.svg)](https://github.com/vkhobnya-source/AqaTrain/actions/workflows/ci.yml)
+
 UI-автотесты для [automationexercise.com](https://automationexercise.com/test_cases) на Playwright + TypeScript с отчётом Allure.
 
 Реализован **Test Case 1: Register User**.
+
+## CI/CD (GitHub Actions)
+
+Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) запускается на `push`/`pull_request` в `main` и вручную через `workflow_dispatch`:
+
+1. Установка зависимостей (`npm ci`) и Chromium для Playwright с кешированием браузеров
+2. `npm run typecheck`
+3. `npm test` — основной тест на Playwright Test
+4. `npm run test:cucumber` — Cucumber-пример (для сравнения)
+5. Генерация единого Allure-отчёта (`npm run allure:generate`)
+6. Публикация артефактов: `allure-report`, `playwright-report`, а при падении — `test-results` (traces, скриншоты, видео)
+7. Деплой Allure-отчёта на GitHub Pages (job `deploy-allure-report`)
+
+Ссылки:
+
+- Actions: https://github.com/vkhobnya-source/AqaTrain/actions
+- Allure-отчёт на GitHub Pages: https://vkhobnya-source.github.io/AqaTrain/
+
+> Для деплоя на Pages один раз включите в репозитории: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Требования
 
