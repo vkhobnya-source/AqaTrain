@@ -7,22 +7,31 @@
   "files.eol": "\n",
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
+  "git.path": "/home/val/.local/bin/git",
   "playwright.reuseBrowser": true,
   "playwright.showTrace": true,
   "cucumber.features": ["features/**/*.feature"],
   "cucumber.glue": ["features/steps/**/*.ts", "features/support/**/*.ts"],
   "search.exclude": {
-    "**/node_modules": true,
-    "playwright-report": true,
-    "test-results": true,
-    "allure-report": true,
-    "allure-results": true,
-    "package-lock.json": true
+    "**/node_modules/**": true,
+    "**/playwright-report/**": true,
+    "**/test-results/**": true,
+    "**/allure-report/**": true,
+    "**/allure-results/**": true,
+    "**/package-lock.json": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/playwright-report/**": true,
+    "**/test-results/**": true,
+    "**/allure-report/**": true,
+    "**/allure-results/**": true,
+    "**/.git/objects/**": true
   },
   "files.exclude": {
-    "playwright-report": true,
-    "test-results": true,
-    "allure-report": true,
-    "allure-results": true
+    "**/playwright-report/**": true,
+    "**/test-results/**": true,
+    "**/allure-report/**": true,
+    "**/allure-results/**": true
   }
 }
