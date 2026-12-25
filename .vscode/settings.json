@@ -1,0 +1,26 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "playwright.reuseBrowser": true,
+  "playwright.showTrace": true,
+  "search.exclude": {
+    "**/node_modules": true,
+    "playwright-report": true,
+    "test-results": true,
+    "allure-report": true,
+    "allure-results": true,
+    "package-lock.json": true
+  },
+  "files.exclude": {
+    "playwright-report": true,
+    "test-results": true,
+    "allure-report": true,
+    "allure-results": true
+  }
+}
