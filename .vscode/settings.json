@@ -9,6 +9,8 @@
   "files.insertFinalNewline": true,
   "playwright.reuseBrowser": true,
   "playwright.showTrace": true,
+  "cucumber.features": ["features/**/*.feature"],
+  "cucumber.glue": ["features/steps/**/*.ts", "features/support/**/*.ts"],
   "search.exclude": {
     "**/node_modules": true,
     "playwright-report": true,
