@@ -44,7 +44,15 @@ AqaTrain/Playwright
 ├── playwright.config.ts          # конфигурация Playwright, репортеры (list/html/allure)
 ├── tsconfig.json
 ├── tests/
-│   └── register-user.spec.ts     # Test Case 1: Register User
+│   └── register-user.spec.ts     # Test Case 1: Register User (Playwright Test — основной вариант)
+├── features/                     # Cucumber-версия того же теста — ТОЛЬКО как пример для сравнения
+│   ├── register-user.feature
+│   ├── steps/
+│   │   └── register-user.steps.ts
+│   └── support/
+│       ├── hooks.ts
+│       └── world.ts
+├── cucumber.mjs                  # конфигурация Cucumber (не используется в npm test)
 └── src/
     ├── data/
     │   └── user.data.ts          # фабрика тестового пользователя (уникальный email)
@@ -60,6 +68,36 @@ AqaTrain/Playwright
         ├── account-created.page.ts   # ACCOUNT CREATED!
         └── account-deleted.page.ts   # ACCOUNT DELETED!
 ```
+
+## Cucumber-версия (пример для сравнения)
+
+В проект добавлен тот же **Test Case 1: Register User** на Cucumber (`@cucumber/cucumber` + Playwright + `allure-cucumberjs`). Он нужен **только как пример**, чтобы показать, почему в качестве основного раннера выбран нативный **Playwright Test**.
+
+Запуск:
+
+```bash
+npm run test:cucumber         # BDD-сценарий (headless)
+npm run test:cucumber:headed  # с видимым браузером
+```
+
+Cucumber пишет результаты в тот же `allure-results/` (отчёт Allure: `npm run allure:report`).
+
+### Почему Playwright Test лучше
+
+| Критерий | Playwright Test (основной) | Cucumber + Playwright |
+|---|---|---|
+| Написание теста | Шаги пишутся прямо в `test()` | Нужны `.feature` на Gherkin **и** отдельные step definitions |
+| Связь шагов с кодом | Прямой вызов Page Objects | «Клей»: `Given/When/Then` + `switch` по тексту шагов + состояние в `World` |
+| Запуск браузера | Фикстуры (`page`, `context`, `browser`) из коробки | Вручную в `Before`/`After` хуках и `World` |
+| Проверки и ожидания | `expect` с авто-ожиданиями, понятные diff и трейсы | `expect` из Playwright, но обёрнут в шаги; отчётность о падении беднее |
+| Изоляция и параллельность | `test.describe`, `test.use`, параллельность и шардинг из коробки | Настраивается отдельно; World и хуки нужно проектировать самим |
+| Отладка | Playwright extension в VS Code, `--debug`, `--ui`, trace viewer | Запуск через CLI, UI Mode и встроенной интеграции нет |
+| Повторы, trace, video, screenshot | Встроенные опции `playwright.config.ts` | Нужно писать вручную (например, скриншот в `After`) |
+| Allure | `allure-playwright` + `test.step`, метаданные и параметры | `allure-cucumberjs`; в этой CJS/`tsx`-связке `allure-js-commons` не видит runtime, метаданные — только из Gherkin |
+| Зависимости и настройка | Только `@playwright/test` | Плюс `@cucumber/cucumber`, `allure-cucumberjs`, `tsx`, `cucumber.mjs`, загрузчик TS |
+| Когда оправдан | Почти всегда: UI-тесты, API, компонентные тесты | Когда Gherkin-сценарии реально нужны бизнесу/заказчику как документация |
+
+Вывод: Cucumber добавляет заметный слой boilerplate (feature-файлы, step definitions, World, хуки, загрузчик TypeScript) и ограничивает инструменты Playwright, не давая взамен ничего для обычных автотестов. Поэтому основной вариант — **Playwright Test** (`tests/register-user.spec.ts`), а Cucumber-реализация оставлена рядом как наглядный пример.
 
 ## Сценарий Test Case 1
 
